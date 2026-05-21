@@ -1,0 +1,51 @@
+---
+import { services } from "../data/services";
+import { waLink } from "../data/config";
+---
+
+<section id="services" class="section-padding bg-white">
+  <div class="container-page">
+    <div class="max-w-2xl mb-12 md:mb-16">
+      <span class="eyebrow mb-4">Layanan Visa</span>
+      <h2 class="text-3xl md:text-5xl font-extrabold text-[var(--color-text)] mb-4 leading-tight">
+        Setiap Perjalanan, Ada Visa yang Tepat
+      </h2>
+      <p class="text-lg text-[var(--color-text-muted)]">
+        Apapun tujuan perjalanan Anda, kami siapkan jenis visa yang sesuai dengan persyaratan kedutaan.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+      {services.map((service) => (
+        <article class="group relative bg-[var(--color-bg-soft)] border border-[var(--color-border)] rounded-2xl p-6 md:p-7 hover:border-[var(--color-primary)] hover:shadow-lg hover:-translate-y-0.5 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-white border border-[var(--color-border)] flex items-center justify-center text-2xl mb-4">
+            {service.icon}
+          </div>
+          <h3 class="text-xl font-bold text-[var(--color-text)] mb-2">
+            {service.title}
+          </h3>
+          <p class="text-[var(--color-text-muted)] mb-5 leading-relaxed">
+            {service.description}
+          </p>
+          <ul class="space-y-1.5 mb-5 text-sm text-[var(--color-text)]">
+            {service.highlights.map((h) => (
+              <li class="flex items-center gap-2">
+                <span class="text-[var(--color-primary)] font-bold">✓</span>
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={waLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-primary)] hover:gap-2.5 transition-all"
+          >
+            <span>Tanya tentang {service.title}</span>
+            <span>→</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

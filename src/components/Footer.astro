@@ -1,0 +1,94 @@
+---
+import { siteConfig, waLink, navLinks } from "../data/config";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-[var(--color-text)] text-white/80">
+  <div class="container-page py-12 md:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--color-primary)] text-white text-sm font-extrabold">
+            AV
+          </span>
+          <span class="text-xl font-bold text-white">{siteConfig.name}</span>
+        </div>
+        <p class="text-white/70 leading-relaxed max-w-md mb-6">
+          {siteConfig.description}
+        </p>
+        <a
+          href={waLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >
+          Konsultasi Gratis
+        </a>
+      </div>
+
+      <div>
+        <h3 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">
+          Navigasi
+        </h3>
+        <ul class="space-y-2.5">
+          {navLinks.map((link) => (
+            <li>
+              <a href={link.href} class="hover:text-white transition-colors">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">
+          Kontak
+        </h3>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-start gap-2">
+            <span aria-hidden="true">📍</span>
+            <span>{siteConfig.address}</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span aria-hidden="true">📱</span>
+            <a
+              href={waLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-white transition-colors"
+            >
+              {siteConfig.phoneDisplay}
+            </a>
+          </li>
+          <li class="flex items-start gap-2">
+            <span aria-hidden="true">✉️</span>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              class="hover:text-white transition-colors break-all"
+            >
+              {siteConfig.email}
+            </a>
+          </li>
+          <li class="flex items-start gap-2">
+            <span aria-hidden="true">📷</span>
+            <a
+              href={siteConfig.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-white transition-colors"
+            >
+              {siteConfig.instagram}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-white/60">
+      <p>© {year} {siteConfig.name}. Seluruh hak cipta dilindungi.</p>
+      <p>Dibuat dengan ❤️ di Jakarta.</p>
+    </div>
+  </div>
+</footer>

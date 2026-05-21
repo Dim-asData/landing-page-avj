@@ -1,0 +1,39 @@
+---
+import { faqs } from "../data/faq";
+import { waLink } from "../data/config";
+---
+
+<section id="faq" class="section-padding bg-[var(--color-bg-soft)]">
+  <div class="container-page max-w-4xl">
+    <div class="mb-12 md:mb-16">
+      <span class="eyebrow mb-4">FAQ</span>
+      <h2 class="text-3xl md:text-5xl font-extrabold text-[var(--color-text)] mb-4 leading-tight">
+        Pertanyaan yang Sering Ditanya
+      </h2>
+      <p class="text-lg text-[var(--color-text-muted)]">
+        Belum nemu jawaban? <a href={waLink} target="_blank" rel="noopener noreferrer" class="text-[var(--color-primary)] font-semibold hover:underline">Tanya langsung lewat WhatsApp</a>.
+      </p>
+    </div>
+
+    <div class="space-y-3">
+      {faqs.map((faq) => (
+        <details class="group bg-white border border-[var(--color-border)] rounded-2xl overflow-hidden">
+          <summary class="cursor-pointer list-none px-6 py-5 flex items-center justify-between gap-4 hover:bg-[var(--color-bg-soft)]">
+            <span class="font-semibold text-[var(--color-text)] text-base md:text-lg">
+              {faq.q}
+            </span>
+            <span
+              aria-hidden="true"
+              class="flex-shrink-0 w-8 h-8 rounded-full bg-[var(--color-primary-light)] text-[var(--color-primary)] flex items-center justify-center font-bold text-lg transition-transform group-open:rotate-45"
+            >
+              +
+            </span>
+          </summary>
+          <div class="px-6 pb-5 -mt-1 text-[var(--color-text-muted)] leading-relaxed">
+            {faq.a}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

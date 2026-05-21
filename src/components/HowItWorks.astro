@@ -1,0 +1,58 @@
+---
+import { steps } from "../data/whyUs";
+import { waLink } from "../data/config";
+---
+
+<section id="how-it-works" class="section-padding bg-[var(--color-bg-soft)]">
+  <div class="container-page">
+    <div class="max-w-2xl mb-12 md:mb-16">
+      <span class="eyebrow mb-4">Cara Kerja</span>
+      <h2 class="text-3xl md:text-5xl font-extrabold text-[var(--color-text)] mb-4 leading-tight">
+        Proses Mudah, Cuma 3 Langkah
+      </h2>
+      <p class="text-lg text-[var(--color-text-muted)]">
+        Dari pesan WhatsApp pertama sampai paspor ber-visa di tangan Anda.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 relative">
+      {steps.map((step, idx) => (
+        <div class="relative">
+          <div class="bg-white border border-[var(--color-border)] rounded-2xl p-6 md:p-7 h-full">
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-5xl font-extrabold text-[var(--color-primary-light)]">
+                {step.step}
+              </span>
+              <span class="text-3xl">{step.icon}</span>
+            </div>
+            <h3 class="text-xl font-bold text-[var(--color-text)] mb-3">
+              {step.title}
+            </h3>
+            <p class="text-[var(--color-text-muted)] leading-relaxed">
+              {step.description}
+            </p>
+          </div>
+          {idx < steps.length - 1 && (
+            <div
+              aria-hidden="true"
+              class="hidden md:flex absolute top-1/2 -right-4 -translate-y-1/2 w-8 h-8 items-center justify-center text-[var(--color-primary)] text-2xl font-bold z-10"
+            >
+              →
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 text-center">
+      <a
+        href={waLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary"
+      >
+        Mulai Langkah Pertama
+      </a>
+    </div>
+  </div>
+</section>

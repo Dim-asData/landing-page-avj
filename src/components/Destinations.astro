@@ -1,0 +1,66 @@
+---
+import { destinations } from "../data/destinations";
+import { waLink } from "../data/config";
+---
+
+<section id="destinations" class="section-padding bg-[var(--color-bg-soft)]">
+  <div class="container-page">
+    <div class="max-w-2xl mb-12 md:mb-16">
+      <span class="eyebrow mb-4">Destinasi</span>
+      <h2 class="text-3xl md:text-5xl font-extrabold text-[var(--color-text)] mb-4 leading-tight">
+        Negara yang Kami Layani
+      </h2>
+      <p class="text-lg text-[var(--color-text-muted)]">
+        Pengalaman menangani visa ke berbagai negara di Asia, Eropa, hingga Amerika dan Oseania.
+      </p>
+    </div>
+
+    <div class="space-y-10 md:space-y-12">
+      {destinations.map((region) => (
+        <div>
+          <div class="flex items-baseline justify-between gap-4 mb-5">
+            <div>
+              <h3 class="text-2xl md:text-3xl font-bold text-[var(--color-text)] mb-1">
+                {region.region}
+              </h3>
+              <p class="text-[var(--color-text-muted)] text-sm md:text-base">
+                {region.description}
+              </p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
+            {region.countries.map((country) => (
+              <div class="relative bg-white border border-[var(--color-border)] rounded-xl p-4 flex items-center gap-3 hover:border-[var(--color-primary)] transition-colors">
+                <span class="text-3xl">{country.flag}</span>
+                <div class="flex-1 min-w-0">
+                  <div class="font-semibold text-[var(--color-text)] truncate">
+                    {country.name}
+                  </div>
+                  {country.popular && (
+                    <div class="text-xs font-medium text-[var(--color-primary)]">
+                      Populer
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 text-center">
+      <p class="text-[var(--color-text-muted)] mb-4">
+        Negara tujuan Anda belum terdaftar? Tetap hubungi kami.
+      </p>
+      <a
+        href={waLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-outline"
+      >
+        Tanya Negara Lain
+      </a>
+    </div>
+  </div>
+</section>
